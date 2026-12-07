@@ -1,4 +1,4 @@
-import 'package:artisan/make/make.dart';
+import 'package:artisan/extensions/naming_conventions_extension.dart';
 
 //////*********************** Repository File Method Imp ***********************//////
 String newDatasourceMethodImp(
@@ -6,16 +6,16 @@ String newDatasourceMethodImp(
   String featureName,
   String datasourceName,
 ) {
-  final usecaseClassName = convertToPascalCase(usecaseFileName);
   final usecaseMethodName =
-      convertToCamelCase(usecaseFileName).replaceAll('Usecase', '');
+      usecaseFileName.toCamelCase().replaceAll('Usecase', '');
 
   return '''
 
-  /// [${usecaseClassName}UsecaseInput] is received to [$usecaseMethodName] method as parameter
-  /// [${usecaseClassName}UsecaseOutput] is returned from [$usecaseMethodName] method
+  /// [${usecaseFileName.toPascalCase()}UsecaseInput] is received to [$usecaseMethodName] method as parameter
+  /// [${usecaseFileName.toPascalCase()}UsecaseOutput] is returned from [$usecaseMethodName] method
   @override
-  Future<${usecaseClassName}UsecaseOutput> $usecaseMethodName(${usecaseClassName}UsecaseInput input) async {
+  Future<${usecaseFileName.toPascalCase()}UsecaseOutput> $usecaseMethodName(
+      ${usecaseFileName.toPascalCase()}UsecaseInput input) async {
     throw UnimplementedError();
   }
 ''';

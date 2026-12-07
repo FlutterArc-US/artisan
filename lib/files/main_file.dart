@@ -7,7 +7,10 @@ import './util/router/router.dart';
 import './helpers/persistence/persistence_helper.dart';
 import './util/di/di.dart';
 
+///[Artisan v1]
+
 final navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
@@ -33,7 +36,7 @@ class MyApp extends StatelessWidget {
 }
 
 class ProviderApp extends StatefulWidget {
-  const ProviderApp({Key? key}) : super(key: key);
+  const ProviderApp({super.key});
 
   @override
   State<ProviderApp> createState() => _ProviderAppState();
